@@ -6,7 +6,7 @@ exigirLogin();
 
 $entregas = new Entregas(conectar());
 $dia = texto($_GET['dia'] ?? '') ?: date('Y-m-d');
-if (!DateTime::createFromFormat('Y-m-d', $dia)) {
+if (!dataValida($dia)) {
     $dia = date('Y-m-d');
 }
 

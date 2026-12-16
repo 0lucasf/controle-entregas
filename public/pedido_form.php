@@ -35,6 +35,11 @@ $erros = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     conferirCsrf();
+    if (!$id && !consumirTokenFormulario('novo_pedido')) {
+        recado('Esse pedido já foi enviado (clique duplo?). Confira na lista antes de criar de novo.');
+        header('Location: pedidos.php');
+        exit;
+    }
     foreach (array_keys($valores) as $campo) {
         $valores[$campo] = trim(texto($_POST[$campo] ?? ''));
     }
@@ -124,6 +129,7 @@ require __DIR__ . '/_topo.php';
 
 <form class="formulario" method="post">
     <?= campoCsrf() ?>
+    <?php if (!$id): ?><?= campoTokenFormulario('novo_pedido') ?><?php endif; ?>
     <div class="grade">
         <div class="campo">
             <label for="cliente">Cliente *</label>

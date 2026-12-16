@@ -12,6 +12,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $acao = texto($_POST['acao'] ?? '');
 
     if ($acao === 'adicionar') {
+        if (!consumirTokenFormulario('novo_entregador')) {
+            recado('Esse cadastro já foi enviado (clique duplo?).');
+            header('Location: entregadores.php');
+            exit;
+        }
         $nome = trim(texto($_POST['nome'] ?? ''));
         $telefone = trim(texto($_POST['telefone'] ?? ''));
         if ($nome === '') {
@@ -21,10 +26,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $erros[] = 'Nome ou telefone longo demais.';
         }
         if (!$erros) {
-            $entregas->adicionarEntregador($nome, $telefone ?: null);
+            $erro = $entregas->adicionarEntregador($nome, $telefone ?: null);
+            if ($erro !== null) {
+                $erros[] = $erro;
+            } else {
             recado('Entregador ' . $nome . ' cadastrado.');
             header('Location: entregadores.php');
             exit;
+            }
         }
     } elseif ($acao === 'alternar') {
         $id = filter_var(texto($_POST['id'] ?? ''), FILTER_VALIDATE_INT);
@@ -74,6 +83,7 @@ require __DIR__ . '/_topo.php';
 <h2>Novo entregador</h2>
 <form class="formulario" method="post">
     <?= campoCsrf() ?>
+    <?= campoTokenFormulario('novo_entregador') ?>
     <input type="hidden" name="acao" value="adicionar">
     <div class="grade">
         <div class="campo">

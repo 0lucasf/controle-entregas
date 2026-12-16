@@ -18,6 +18,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $acao = texto($_POST['acao'] ?? '');
     $entregadorId = filter_var(texto($_POST['entregador_id'] ?? ''), FILTER_VALIDATE_INT) ?: null;
     $motivo = trim(texto($_POST['motivo'] ?? ''));
+    if (mb_strlen($motivo) > 255) {
+        $erro = 'Motivo longo demais. Resuma em até 255 caracteres.';
+    }
 
     $novo = match ($acao) {
         'saiu' => 'saiu',
@@ -25,7 +28,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'cancelado' => 'cancelado',
         default => null,
     };
-    if ($novo === null) {
+    if ($erro !== null) {
+        // motivo longo demais, já explicado acima
+    } elseif ($novo === null) {
         $erro = 'Ação inválida.';
     } else {
         $erro = $entregas->mudarStatus($id, $novo, $entregadorId, $motivo ?: null);

@@ -43,12 +43,19 @@ class Entregas
         return $this->pdo->query($sql)->fetchAll();
     }
 
-    public function adicionarEntregador(string $nome, ?string $telefone): void
+    public function adicionarEntregador(string $nome, ?string $telefone): ?string
     {
+        // Dois entregadores com o mesmo nome viram confusão na prestação.
+        $stmt = $this->pdo->prepare('SELECT COUNT(*) FROM entregadores WHERE nome = ?');
+        $stmt->execute([$nome]);
+        if ($stmt->fetchColumn() > 0) {
+            return 'Já existe um entregador com esse nome. Se for outra pessoa, diferencie (ex.: Carlos (moto) e Carlos (carro)).';
+        }
         $stmt = $this->pdo->prepare(
             'INSERT INTO entregadores (nome, telefone) VALUES (?, ?)'
         );
         $stmt->execute([$nome, $telefone ?: null]);
+        return null;
     }
 
     public function alternarEntregador(int $id): void
@@ -223,6 +230,11 @@ class Entregas
                     return 'Esse entregador não existe ou está inativo.';
                 }
             }
+            // Só quem sai para entregar pode trocar o entregador do pedido.
+            // Confirmar entrega ou cancelar não muda quem entregou.
+            if ($novo !== 'saiu') {
+                $entregadorId = null;
+            }
             if ($novo === 'cancelado' && trim((string) $motivo) === '') {
                 $this->pdo->rollBack();
                 return 'Informe o motivo do cancelamento.';
@@ -289,7 +301,8 @@ class Entregas
             'INSERT INTO pedido_historico (pedido_id, status_anterior, status_novo, detalhe)
              VALUES (?, ?, ?, ?)'
         );
-        $stmt->execute([$pedidoId, $de, $para, $detalhe]);
+        // A coluna tem 255: detalhe maior é cortado, não quebra o pedido.
+        $stmt->execute([$pedidoId, $de, $para, $detalhe !== null ? mb_substr($detalhe, 0, 255) : null]);
     }
 
     private function entregadorAtivo(int $id): bool

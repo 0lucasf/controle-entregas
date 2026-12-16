@@ -9,7 +9,7 @@ $entregas = new Entregas(conectar());
 $status = texto($_GET['status'] ?? '');
 $dia = texto($_GET['dia'] ?? '');
 $busca = trim(texto($_GET['busca'] ?? ''));
-if ($dia !== '' && !DateTime::createFromFormat('Y-m-d', $dia)) {
+if ($dia !== '' && !dataValida($dia)) {
     $dia = '';
 }
 
