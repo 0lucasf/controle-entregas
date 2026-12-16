@@ -1,0 +1,89 @@
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, Arial, sans-serif;
+    background: #eef2f1;
+    color: #1d2b29;
+}
+.topo {
+    background: #0d4f4a;
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+.topo .marca { font-size: 20px; font-weight: 700; margin-right: auto; }
+.topo nav { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.topo a { color: #cfe8e4; text-decoration: none; font-size: 15px; }
+.topo a:hover { color: #fff; text-decoration: underline; }
+.topo form { margin: 0; }
+.topo button {
+    background: none; border: 1px solid #7fb5ae; color: #fff;
+    border-radius: 6px; padding: 4px 10px; cursor: pointer;
+}
+.conteudo { max-width: 980px; margin: 24px auto; padding: 0 16px 40px; }
+h1 { font-size: 24px; margin: 0 0 16px; }
+h2 { font-size: 18px; margin: 28px 0 10px; }
+.recado {
+    background: #e2f4e5; border: 1px solid #8fce9b; color: #14532d;
+    padding: 10px 14px; border-radius: 8px; margin-bottom: 16px;
+}
+.erros {
+    background: #fde8e8; border: 1px solid #f0a3a3; color: #7f1d1d;
+    padding: 10px 14px 10px 32px; border-radius: 8px; margin-bottom: 16px;
+}
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.cartao {
+    background: #fff; border-radius: 10px; padding: 16px;
+    border-top: 4px solid #0d4f4a;
+    box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+.cartao .numero { font-size: 30px; font-weight: 700; }
+.cartao .rotulo { color: #5b6f6b; font-size: 14px; }
+.cartao .valor { margin-top: 4px; font-weight: 600; }
+.cartao.pendente { border-top-color: #e07b24; }
+.cartao.saiu { border-top-color: #2563eb; }
+.cartao.entregue { border-top-color: #1d9e57; }
+.cartao.cancelado { border-top-color: #b91c1c; }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e3eae8; font-size: 15px; vertical-align: top; }
+th { background: #f4f8f7; color: #37534e; }
+tr:last-child td { border-bottom: none; }
+.selo { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.selo.pendente { background: #fdeeda; color: #9a520e; }
+.selo.saiu { background: #dbeafe; color: #1e40af; }
+.selo.entregue { background: #dcf5e6; color: #166534; }
+.selo.cancelado { background: #fde2e2; color: #991b1b; }
+.botao {
+    display: inline-block; background: #e07b24; color: #fff; border: none;
+    padding: 9px 16px; border-radius: 8px; font-size: 15px; font-weight: 600;
+    text-decoration: none; cursor: pointer;
+}
+.botao:hover { background: #c96a1c; }
+.botao.secundario { background: #0d4f4a; }
+.botao.perigo { background: #b91c1c; }
+.botao.pequeno { padding: 5px 11px; font-size: 14px; }
+.filtros { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; align-items: end; }
+.campo { display: flex; flex-direction: column; gap: 4px; }
+.campo label { font-size: 13px; font-weight: 600; color: #37534e; }
+input, select, textarea {
+    padding: 9px 10px; border: 1px solid #b9cbc7; border-radius: 8px;
+    font-size: 15px; font-family: inherit; background: #fff;
+}
+.formulario { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.grade { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grade .inteiro { grid-column: 1 / -1; }
+@media (max-width: 640px) { .grade { grid-template-columns: 1fr; } }
+.acoes { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.detalhe { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.detalhe dl { display: grid; grid-template-columns: 170px 1fr; gap: 8px 14px; margin: 0; }
+.detalhe dt { font-weight: 600; color: #37534e; }
+.detalhe dd { margin: 0; }
+.historico { list-style: none; padding: 0; margin: 0; }
+.historico li { padding: 8px 0; border-bottom: 1px solid #e3eae8; font-size: 15px; }
+.historico .quando { color: #5b6f6b; font-size: 13px; }
+.vazio { background: #fff; border-radius: 10px; padding: 24px; text-align: center; color: #5b6f6b; }
+.login-caixa { max-width: 380px; margin: 60px auto; }
+.numero-direita { text-align: right; }
