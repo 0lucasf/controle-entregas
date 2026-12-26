@@ -1,5 +1,7 @@
 # Controle de entregas
 
+[![CI](https://github.com/0lucasf/controle-entregas/actions/workflows/ci.yml/badge.svg)](https://github.com/0lucasf/controle-entregas/actions/workflows/ci.yml)
+
 Sistema simples para uma loja que entrega em casa — distribuidora de gás e
 água, mercadinho, farmácia de bairro. A ideia veio de ver como essas lojas
 controlam entrega no papel: pedido anotado num caderno, e no fim do dia
@@ -11,6 +13,14 @@ por entregador quanto foi em dinheiro, Pix e fiado — e o dinheiro é o que
 ele tem que prestar contas na loja.
 
 É um projeto de estudo/portfólio, feito em PHP puro com MySQL, sem framework.
+
+
+## Telas
+
+Capturas reais do sistema rodando localmente, com os dados fictícios de exemplo do `database.sql`:
+
+![Tela do dia com pedidos por status](docs/screenshots/dia.png)
+![Prestação de contas por entregador](docs/screenshots/prestacao.png)
 
 ## O que ele faz
 
@@ -77,3 +87,96 @@ database.sql     tabelas + dados de exemplo
   caderneta dos clientes é outro projeto meu, o
   [controle-fiado](https://github.com/0lucasf/controle-fiado).
 - Testado com PHP 8.3 e MariaDB 10.11.
+
+## Modelagem do banco
+
+```mermaid
+erDiagram
+    ENTREGADORES ||--o{ PEDIDOS : entrega
+    PEDIDOS ||--o{ PEDIDO_HISTORICO : "troca de status"
+    USUARIOS { int id PK
+        string email UK
+        string senha }
+    ENTREGADORES { int id PK
+        string nome
+        smallint ativo }
+    PEDIDOS { int id PK
+        string cliente
+        string endereco
+        decimal valor
+        string forma_pagamento "dinheiro, pix ou fiado"
+        decimal troco_para
+        int entregador_id FK
+        string status }
+    PEDIDO_HISTORICO { int id PK
+        int pedido_id FK
+        string status_anterior
+        string status_novo }
+```
+
+## Regras de negócio e exemplo
+
+- **Fluxo com regra**: pendente → saiu → entregue, ou cancelado com
+  motivo. Entregue/cancelado não volta atrás; deu problema, cancela e cria
+  outro — o histórico mostra tudo.
+- **Prestação de contas**: por dia e entregador, separa dinheiro, Pix e
+  fiado. Exemplo: entregador que levou 3 pedidos em dinheiro somando
+  R$ 180,00 e troco de R$ 20,00 presta contas de R$ 180,00 em dinheiro
+  (o troco que ele levou aparece à parte, para conferência); Pix e fiado
+  não entram no dinheiro a devolver.
+- Entregador é desativado, não apagado, para o histórico continuar
+  íntegro. Dois entregadores com o mesmo nome são recusados.
+
+## Segurança e erros
+
+- Login com `password_verify` sobre hash bcrypt; a senha de exemplo do
+  `database.sql` é pública de propósito (dado fictício de estudo) e
+  **precisa ser trocada** antes de qualquer uso real.
+- Sessão com cookie `httponly`/`samesite=Lax`, regeneração do ID no login
+  e token CSRF nos formulários que gravam dados.
+- Consultas com prepared statements do PDO e saída escapada com
+  `htmlspecialchars` (sem brecha de XSS pelos campos de texto).
+- O `config.php` fica fora do Git pelo `.gitignore`. Para uso real, crie
+  um usuário MySQL/MariaDB próprio, só com acesso a este banco, em vez de
+  usar o `root` — em instalações Debian/Ubuntu o `root` do MariaDB usa
+  autenticação pelo socket do sistema e a conexão do PHP com
+  `root`/senha vazia é recusada (`Access denied for user 'root'@'localhost'`).
+- Validação é feita no servidor; quando uma regra recusa a operação, a
+  tela mostra o motivo e mantém o que foi digitado.
+
+## Backup e atualização de um banco existente
+
+O `database.sql` cria tabelas com `IF NOT EXISTS` e os exemplos só entram
+se ainda não existirem, então importar de novo não duplica os dados de
+exemplo — mas ele **não é ferramenta de migração**: mudança de estrutura
+num banco com dados reais deve ser um script de `ALTER TABLE` separado,
+testado antes numa cópia.
+
+Backup e restauração com as ferramentas oficiais:
+
+```bash
+mysqldump -u <usuario> -p controle_entregas > backup-AAAA-MM-DD.sql
+mysql -u <usuario> -p controle_entregas < backup-AAAA-MM-DD.sql   # restaura por cima: confira o banco alvo antes
+```
+
+Antes de qualquer atualização de estrutura: backup, teste do script numa
+cópia restaurada, e só então aplicação no banco em uso.
+
+## Testes
+
+Não há suíte automatizada ainda. O CI confere a sintaxe PHP (`php -l`) e
+importa o `database.sql` num MariaDB limpo (reimportar não duplica os
+exemplos). Roteiro manual reproduzível:
+
+1. Entrar com o usuário de exemplo: a tela do dia mostra os pedidos de
+   exemplo por status.
+2. Fazer um pedido sair com um entregador e depois marcar entregue,
+   conferindo o histórico.
+3. Tentar voltar um pedido entregue: recusado.
+4. Abrir a prestação de contas do dia e conferir dinheiro × Pix × fiado
+   por entregador.
+
+## Licença e autoria
+
+Feito por Lucas França como projeto de estudo/portfólio. Licença MIT —
+veja o arquivo [LICENSE](LICENSE).
