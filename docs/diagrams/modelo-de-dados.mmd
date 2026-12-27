@@ -1,0 +1,42 @@
+%% Fonte editável do diagrama em modelo-de-dados.svg
+%% Cardinalidade conferida em database.sql: FK NULL = lado opcional (|o).
+erDiagram
+    ENTREGADORES |o--o{ PEDIDOS : "entrega (FK NULL)"
+    PEDIDOS ||--o{ PEDIDO_HISTORICO : "troca de status"
+    ENTREGADORES {
+        int id PK
+        string nome
+        string telefone "NULL"
+        smallint ativo
+    }
+    PEDIDOS {
+        int id PK
+        string cliente
+        string telefone "NULL"
+        string endereco
+        string bairro "NULL"
+        string itens
+        decimal valor
+        string forma_pagamento
+        decimal troco_para "NULL"
+        int entregador_id FK "NULL"
+        string status
+        string observacao "NULL"
+        string motivo_cancelamento "NULL"
+        datetime criado_em
+        datetime entregue_em "NULL"
+    }
+    USUARIOS {
+        int id PK
+        string nome
+        string email UK
+        string senha
+    }
+    PEDIDO_HISTORICO {
+        int id PK
+        int pedido_id FK
+        string status_anterior "NULL"
+        string status_novo
+        string detalhe "NULL"
+        datetime criado_em
+    }

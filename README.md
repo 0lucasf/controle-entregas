@@ -90,29 +90,9 @@ database.sql     tabelas + dados de exemplo
 
 ## Modelagem do banco
 
-```mermaid
-erDiagram
-    ENTREGADORES ||--o{ PEDIDOS : entrega
-    PEDIDOS ||--o{ PEDIDO_HISTORICO : "troca de status"
-    USUARIOS { int id PK
-        string email UK
-        string senha }
-    ENTREGADORES { int id PK
-        string nome
-        smallint ativo }
-    PEDIDOS { int id PK
-        string cliente
-        string endereco
-        decimal valor
-        string forma_pagamento "dinheiro, pix ou fiado"
-        decimal troco_para
-        int entregador_id FK
-        string status }
-    PEDIDO_HISTORICO { int id PK
-        int pedido_id FK
-        string status_anterior
-        string status_novo }
-```
+![Diagrama entidade-relacionamento do controle de entregas: um pedido pode ter zero ou um entregador (entregador_id aceita NULL e usa ON DELETE SET NULL) e zero ou muitos registros de histórico; usuarios é tabela isolada, só de login.](docs/diagrams/modelo-de-dados.svg)
+
+Leitura do diagrama: a cardinalidade foi conferida no `database.sql` — FK marcada `NULL` é opcional (0..1) e campo sem marca é `NOT NULL`. O quadro inferior separa o que o **banco** garante (FK, `CHECK`, trigger, `ENUM`) do que a **aplicação** garante (regra no PHP). Fonte editável (Mermaid): [docs/diagrams/modelo-de-dados.mmd](docs/diagrams/modelo-de-dados.mmd).
 
 ## Regras de negócio e exemplo
 
