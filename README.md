@@ -92,6 +92,8 @@ database.sql     tabelas + dados de exemplo
 
 ![Diagrama entidade-relacionamento do controle de entregas: um pedido pode ter zero ou um entregador (entregador_id aceita NULL e usa ON DELETE SET NULL) e zero ou muitos registros de histórico; usuarios é tabela isolada, só de login.](docs/diagrams/modelo-de-dados.svg)
 
+[Ampliar diagrama](docs/diagrams/modelo-de-dados.svg)
+
 Leitura do diagrama: a cardinalidade foi conferida no `database.sql` — FK marcada `NULL` é opcional (0..1) e campo sem marca é `NOT NULL`. O quadro inferior separa o que o **banco** garante (FK, `CHECK`, trigger, `ENUM`) do que a **aplicação** garante (regra no PHP). Fonte editável (Mermaid): [docs/diagrams/modelo-de-dados.mmd](docs/diagrams/modelo-de-dados.mmd).
 
 ## Regras de negócio e exemplo

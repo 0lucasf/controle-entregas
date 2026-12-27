@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1108" width="1080" height="1108" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1140" width="1080" height="1140" role="img" aria-labelledby="t d">
 <title id="t">Controle de entregas — modelo de dados</title><desc id="d">Diagrama entidade-relacionamento do controle de entregas: um pedido pode ter zero ou um entregador (entregador_id aceita NULL e usa ON DELETE SET NULL) e zero ou muitos registros de histórico; usuarios é tabela isolada, só de login.</desc>
 <style>
   .bg{fill:#f6f8fb} .card{fill:#ffffff;stroke:#c3cede;stroke-width:1.5}
@@ -36,141 +36,141 @@
     .grouplabel{fill:#9fb3c8} .arrow{fill:#9fb3c8} .arrowapp{fill:#f59e0b}
   }
 </style>
-<rect class="bg" x="0" y="0" width="1080" height="1108" rx="18"/>
+<rect class="bg" x="0" y="0" width="1080" height="1140" rx="18"/>
 <text class="title" x="40" y="48" text-anchor="start">Controle de entregas — modelo de dados</text>
 <text class="subtitle" x="40" y="78" text-anchor="start">MySQL/MariaDB · InnoDB · database.sql  ·  campo sem marca = NOT NULL  ·  NULL = aceita nulo</text>
 <line x1="40" y1="96" x2="1040" y2="96" stroke="#0b6e6e" stroke-width="3"/>
-<polyline class="rel" points="456,214 624,214"/>
-<circle cx="456" cy="214" r="4.5" class="arrow"/>
-<circle cx="624" cy="214" r="4.5" class="arrow"/>
-<polyline class="rel" points="834,593 834,677"/>
-<circle cx="834" cy="593" r="4.5" class="arrow"/>
-<circle cx="834" cy="677" r="4.5" class="arrow"/>
-<rect class="card" x="36" y="128" width="420" height="168" rx="14"/>
-<path d="M36 142 a14 14 0 0 1 14 -14 h392 a14 14 0 0 1 14 14 v32 h-420 z" fill="#0b6e6e"/>
-<text class="head" x="54" y="158" text-anchor="start">entregadores</text>
-<text class="headsub" x="440" y="157" text-anchor="end">quem entrega</text>
-<text class="field" x="54" y="196" text-anchor="start">id</text>
-<text class="ftype" x="440" y="196" text-anchor="end">int  PK</text>
-<line x1="50" y1="204" x2="442" y2="204" class="rowline"/>
-<text class="field" x="54" y="223" text-anchor="start">nome</text>
-<text class="ftype" x="440" y="223" text-anchor="end">varchar</text>
-<line x1="50" y1="231" x2="442" y2="231" class="rowline"/>
-<text class="field" x="54" y="250" text-anchor="start">telefone</text>
-<text class="ftype" x="376" y="250" text-anchor="end">varchar</text>
-<text class="null" x="440" y="250" text-anchor="end">NULL</text>
-<line x1="50" y1="258" x2="442" y2="258" class="rowline"/>
-<text class="field" x="54" y="277" text-anchor="start">ativo</text>
-<text class="ftype" x="440" y="277" text-anchor="end">tinyint</text>
-<rect class="card" x="624" y="128" width="420" height="465" rx="14"/>
-<path d="M624 142 a14 14 0 0 1 14 -14 h392 a14 14 0 0 1 14 14 v32 h-420 z" fill="#0b6e6e"/>
-<text class="head" x="642" y="158" text-anchor="start">pedidos</text>
-<text class="headsub" x="1028" y="157" text-anchor="end">entrega da loja</text>
-<text class="field" x="642" y="196" text-anchor="start">id</text>
-<text class="ftype" x="1028" y="196" text-anchor="end">int  PK</text>
-<line x1="638" y1="204" x2="1030" y2="204" class="rowline"/>
-<text class="field" x="642" y="223" text-anchor="start">cliente</text>
-<text class="ftype" x="1028" y="223" text-anchor="end">varchar</text>
-<line x1="638" y1="231" x2="1030" y2="231" class="rowline"/>
-<text class="field" x="642" y="250" text-anchor="start">telefone</text>
-<text class="ftype" x="964" y="250" text-anchor="end">varchar</text>
-<text class="null" x="1028" y="250" text-anchor="end">NULL</text>
-<line x1="638" y1="258" x2="1030" y2="258" class="rowline"/>
-<text class="field" x="642" y="277" text-anchor="start">endereco</text>
-<text class="ftype" x="1028" y="277" text-anchor="end">varchar</text>
-<line x1="638" y1="285" x2="1030" y2="285" class="rowline"/>
-<text class="field" x="642" y="304" text-anchor="start">bairro</text>
-<text class="ftype" x="964" y="304" text-anchor="end">varchar</text>
-<text class="null" x="1028" y="304" text-anchor="end">NULL</text>
-<line x1="638" y1="312" x2="1030" y2="312" class="rowline"/>
-<text class="field" x="642" y="331" text-anchor="start">itens</text>
-<text class="ftype" x="1028" y="331" text-anchor="end">varchar</text>
-<line x1="638" y1="339" x2="1030" y2="339" class="rowline"/>
-<text class="field" x="642" y="358" text-anchor="start">valor</text>
-<text class="ftype" x="1028" y="358" text-anchor="end">decimal</text>
-<line x1="638" y1="366" x2="1030" y2="366" class="rowline"/>
-<text class="field" x="642" y="385" text-anchor="start">forma_pagamento</text>
-<text class="ftype" x="1028" y="385" text-anchor="end">enum</text>
-<line x1="638" y1="393" x2="1030" y2="393" class="rowline"/>
-<text class="field" x="642" y="412" text-anchor="start">troco_para</text>
-<text class="ftype" x="964" y="412" text-anchor="end">decimal</text>
-<text class="null" x="1028" y="412" text-anchor="end">NULL</text>
-<line x1="638" y1="420" x2="1030" y2="420" class="rowline"/>
-<text class="field" x="642" y="439" text-anchor="start">entregador_id</text>
-<text class="ftype" x="964" y="439" text-anchor="end">int  FK</text>
-<text class="null" x="1028" y="439" text-anchor="end">NULL</text>
-<line x1="638" y1="447" x2="1030" y2="447" class="rowline"/>
-<text class="field" x="642" y="466" text-anchor="start">status</text>
-<text class="ftype" x="1028" y="466" text-anchor="end">enum</text>
-<line x1="638" y1="474" x2="1030" y2="474" class="rowline"/>
-<text class="field" x="642" y="493" text-anchor="start">observacao</text>
-<text class="ftype" x="964" y="493" text-anchor="end">varchar</text>
-<text class="null" x="1028" y="493" text-anchor="end">NULL</text>
-<line x1="638" y1="501" x2="1030" y2="501" class="rowline"/>
-<text class="field" x="642" y="520" text-anchor="start">motivo_cancelamento</text>
-<text class="ftype" x="964" y="520" text-anchor="end">varchar</text>
-<text class="null" x="1028" y="520" text-anchor="end">NULL</text>
-<line x1="638" y1="528" x2="1030" y2="528" class="rowline"/>
-<text class="field" x="642" y="547" text-anchor="start">criado_em</text>
-<text class="ftype" x="1028" y="547" text-anchor="end">datetime</text>
-<line x1="638" y1="555" x2="1030" y2="555" class="rowline"/>
-<text class="field" x="642" y="574" text-anchor="start">entregue_em</text>
-<text class="ftype" x="964" y="574" text-anchor="end">datetime</text>
-<text class="null" x="1028" y="574" text-anchor="end">NULL</text>
-<rect class="card" x="36" y="380" width="420" height="168" rx="14"/>
-<path d="M36 394 a14 14 0 0 1 14 -14 h392 a14 14 0 0 1 14 14 v32 h-420 z" fill="#0b6e6e"/>
-<text class="head" x="54" y="410" text-anchor="start">usuarios</text>
-<text class="headsub" x="440" y="409" text-anchor="end">login · sem FK</text>
-<text class="field" x="54" y="448" text-anchor="start">id</text>
-<text class="ftype" x="440" y="448" text-anchor="end">int  PK</text>
-<line x1="50" y1="456" x2="442" y2="456" class="rowline"/>
-<text class="field" x="54" y="475" text-anchor="start">nome</text>
-<text class="ftype" x="440" y="475" text-anchor="end">varchar</text>
-<line x1="50" y1="483" x2="442" y2="483" class="rowline"/>
-<text class="field" x="54" y="502" text-anchor="start">email</text>
-<text class="ftype" x="440" y="502" text-anchor="end">varchar  UK</text>
-<line x1="50" y1="510" x2="442" y2="510" class="rowline"/>
-<text class="field" x="54" y="529" text-anchor="start">senha</text>
-<text class="ftype" x="440" y="529" text-anchor="end">varchar</text>
-<rect class="card" x="624" y="677" width="420" height="222" rx="14"/>
-<path d="M624 691 a14 14 0 0 1 14 -14 h392 a14 14 0 0 1 14 14 v32 h-420 z" fill="#0b6e6e"/>
-<text class="head" x="642" y="707" text-anchor="start">pedido_historico</text>
-<text class="headsub" x="1028" y="706" text-anchor="end">trocas de status</text>
-<text class="field" x="642" y="745" text-anchor="start">id</text>
-<text class="ftype" x="1028" y="745" text-anchor="end">int  PK</text>
-<line x1="638" y1="753" x2="1030" y2="753" class="rowline"/>
-<text class="field" x="642" y="772" text-anchor="start">pedido_id</text>
-<text class="ftype" x="1028" y="772" text-anchor="end">int  FK</text>
-<line x1="638" y1="780" x2="1030" y2="780" class="rowline"/>
-<text class="field" x="642" y="799" text-anchor="start">status_anterior</text>
-<text class="ftype" x="964" y="799" text-anchor="end">varchar</text>
-<text class="null" x="1028" y="799" text-anchor="end">NULL</text>
-<line x1="638" y1="807" x2="1030" y2="807" class="rowline"/>
-<text class="field" x="642" y="826" text-anchor="start">status_novo</text>
-<text class="ftype" x="1028" y="826" text-anchor="end">varchar</text>
-<line x1="638" y1="834" x2="1030" y2="834" class="rowline"/>
-<text class="field" x="642" y="853" text-anchor="start">detalhe</text>
-<text class="ftype" x="964" y="853" text-anchor="end">varchar</text>
-<text class="null" x="1028" y="853" text-anchor="end">NULL</text>
-<line x1="638" y1="861" x2="1030" y2="861" class="rowline"/>
-<text class="field" x="642" y="880" text-anchor="start">criado_em</text>
-<text class="ftype" x="1028" y="880" text-anchor="end">datetime</text>
-<rect class="chip" x="462" y="198" width="157" height="32" rx="16"/>
+<polyline class="rel" points="410,214 670,214"/>
+<circle cx="410" cy="214" r="4.5" class="arrow"/>
+<circle cx="670" cy="214" r="4.5" class="arrow"/>
+<polyline class="rel" points="855,593 855,709"/>
+<circle cx="855" cy="593" r="4.5" class="arrow"/>
+<circle cx="855" cy="709" r="4.5" class="arrow"/>
+<rect class="card" x="40" y="128" width="370" height="168" rx="14"/>
+<path d="M40 142 a14 14 0 0 1 14 -14 h342 a14 14 0 0 1 14 14 v32 h-370 z" fill="#0b6e6e"/>
+<text class="head" x="58" y="158" text-anchor="start">entregadores</text>
+<text class="headsub" x="394" y="157" text-anchor="end">quem entrega</text>
+<text class="field" x="58" y="196" text-anchor="start">id</text>
+<text class="ftype" x="394" y="196" text-anchor="end">int  PK</text>
+<line x1="54" y1="204" x2="398" y2="204" class="rowline"/>
+<text class="field" x="58" y="223" text-anchor="start">nome</text>
+<text class="ftype" x="394" y="223" text-anchor="end">varchar</text>
+<line x1="54" y1="231" x2="398" y2="231" class="rowline"/>
+<text class="field" x="58" y="250" text-anchor="start">telefone</text>
+<text class="ftype" x="330" y="250" text-anchor="end">varchar</text>
+<text class="null" x="394" y="250" text-anchor="end">NULL</text>
+<line x1="54" y1="258" x2="398" y2="258" class="rowline"/>
+<text class="field" x="58" y="277" text-anchor="start">ativo</text>
+<text class="ftype" x="394" y="277" text-anchor="end">tinyint</text>
+<rect class="card" x="670" y="128" width="370" height="465" rx="14"/>
+<path d="M670 142 a14 14 0 0 1 14 -14 h342 a14 14 0 0 1 14 14 v32 h-370 z" fill="#0b6e6e"/>
+<text class="head" x="688" y="158" text-anchor="start">pedidos</text>
+<text class="headsub" x="1024" y="157" text-anchor="end">entrega da loja</text>
+<text class="field" x="688" y="196" text-anchor="start">id</text>
+<text class="ftype" x="1024" y="196" text-anchor="end">int  PK</text>
+<line x1="684" y1="204" x2="1026" y2="204" class="rowline"/>
+<text class="field" x="688" y="223" text-anchor="start">cliente</text>
+<text class="ftype" x="1024" y="223" text-anchor="end">varchar</text>
+<line x1="684" y1="231" x2="1026" y2="231" class="rowline"/>
+<text class="field" x="688" y="250" text-anchor="start">telefone</text>
+<text class="ftype" x="960" y="250" text-anchor="end">varchar</text>
+<text class="null" x="1024" y="250" text-anchor="end">NULL</text>
+<line x1="684" y1="258" x2="1026" y2="258" class="rowline"/>
+<text class="field" x="688" y="277" text-anchor="start">endereco</text>
+<text class="ftype" x="1024" y="277" text-anchor="end">varchar</text>
+<line x1="684" y1="285" x2="1026" y2="285" class="rowline"/>
+<text class="field" x="688" y="304" text-anchor="start">bairro</text>
+<text class="ftype" x="960" y="304" text-anchor="end">varchar</text>
+<text class="null" x="1024" y="304" text-anchor="end">NULL</text>
+<line x1="684" y1="312" x2="1026" y2="312" class="rowline"/>
+<text class="field" x="688" y="331" text-anchor="start">itens</text>
+<text class="ftype" x="1024" y="331" text-anchor="end">varchar</text>
+<line x1="684" y1="339" x2="1026" y2="339" class="rowline"/>
+<text class="field" x="688" y="358" text-anchor="start">valor</text>
+<text class="ftype" x="1024" y="358" text-anchor="end">decimal</text>
+<line x1="684" y1="366" x2="1026" y2="366" class="rowline"/>
+<text class="field" x="688" y="385" text-anchor="start">forma_pagamento</text>
+<text class="ftype" x="1024" y="385" text-anchor="end">enum</text>
+<line x1="684" y1="393" x2="1026" y2="393" class="rowline"/>
+<text class="field" x="688" y="412" text-anchor="start">troco_para</text>
+<text class="ftype" x="960" y="412" text-anchor="end">decimal</text>
+<text class="null" x="1024" y="412" text-anchor="end">NULL</text>
+<line x1="684" y1="420" x2="1026" y2="420" class="rowline"/>
+<text class="field" x="688" y="439" text-anchor="start">entregador_id</text>
+<text class="ftype" x="960" y="439" text-anchor="end">int  FK</text>
+<text class="null" x="1024" y="439" text-anchor="end">NULL</text>
+<line x1="684" y1="447" x2="1026" y2="447" class="rowline"/>
+<text class="field" x="688" y="466" text-anchor="start">status</text>
+<text class="ftype" x="1024" y="466" text-anchor="end">enum</text>
+<line x1="684" y1="474" x2="1026" y2="474" class="rowline"/>
+<text class="field" x="688" y="493" text-anchor="start">observacao</text>
+<text class="ftype" x="960" y="493" text-anchor="end">varchar</text>
+<text class="null" x="1024" y="493" text-anchor="end">NULL</text>
+<line x1="684" y1="501" x2="1026" y2="501" class="rowline"/>
+<text class="field" x="688" y="520" text-anchor="start">motivo_cancelamento</text>
+<text class="ftype" x="960" y="520" text-anchor="end">varchar</text>
+<text class="null" x="1024" y="520" text-anchor="end">NULL</text>
+<line x1="684" y1="528" x2="1026" y2="528" class="rowline"/>
+<text class="field" x="688" y="547" text-anchor="start">criado_em</text>
+<text class="ftype" x="1024" y="547" text-anchor="end">datetime</text>
+<line x1="684" y1="555" x2="1026" y2="555" class="rowline"/>
+<text class="field" x="688" y="574" text-anchor="start">entregue_em</text>
+<text class="ftype" x="960" y="574" text-anchor="end">datetime</text>
+<text class="null" x="1024" y="574" text-anchor="end">NULL</text>
+<rect class="card" x="40" y="380" width="370" height="168" rx="14"/>
+<path d="M40 394 a14 14 0 0 1 14 -14 h342 a14 14 0 0 1 14 14 v32 h-370 z" fill="#0b6e6e"/>
+<text class="head" x="58" y="410" text-anchor="start">usuarios</text>
+<text class="headsub" x="394" y="409" text-anchor="end">login · sem FK</text>
+<text class="field" x="58" y="448" text-anchor="start">id</text>
+<text class="ftype" x="394" y="448" text-anchor="end">int  PK</text>
+<line x1="54" y1="456" x2="398" y2="456" class="rowline"/>
+<text class="field" x="58" y="475" text-anchor="start">nome</text>
+<text class="ftype" x="394" y="475" text-anchor="end">varchar</text>
+<line x1="54" y1="483" x2="398" y2="483" class="rowline"/>
+<text class="field" x="58" y="502" text-anchor="start">email</text>
+<text class="ftype" x="394" y="502" text-anchor="end">varchar  UK</text>
+<line x1="54" y1="510" x2="398" y2="510" class="rowline"/>
+<text class="field" x="58" y="529" text-anchor="start">senha</text>
+<text class="ftype" x="394" y="529" text-anchor="end">varchar</text>
+<rect class="card" x="670" y="709" width="370" height="222" rx="14"/>
+<path d="M670 723 a14 14 0 0 1 14 -14 h342 a14 14 0 0 1 14 14 v32 h-370 z" fill="#0b6e6e"/>
+<text class="head" x="688" y="739" text-anchor="start">pedido_historico</text>
+<text class="headsub" x="1024" y="738" text-anchor="end">trocas de status</text>
+<text class="field" x="688" y="777" text-anchor="start">id</text>
+<text class="ftype" x="1024" y="777" text-anchor="end">int  PK</text>
+<line x1="684" y1="785" x2="1026" y2="785" class="rowline"/>
+<text class="field" x="688" y="804" text-anchor="start">pedido_id</text>
+<text class="ftype" x="1024" y="804" text-anchor="end">int  FK</text>
+<line x1="684" y1="812" x2="1026" y2="812" class="rowline"/>
+<text class="field" x="688" y="831" text-anchor="start">status_anterior</text>
+<text class="ftype" x="960" y="831" text-anchor="end">varchar</text>
+<text class="null" x="1024" y="831" text-anchor="end">NULL</text>
+<line x1="684" y1="839" x2="1026" y2="839" class="rowline"/>
+<text class="field" x="688" y="858" text-anchor="start">status_novo</text>
+<text class="ftype" x="1024" y="858" text-anchor="end">varchar</text>
+<line x1="684" y1="866" x2="1026" y2="866" class="rowline"/>
+<text class="field" x="688" y="885" text-anchor="start">detalhe</text>
+<text class="ftype" x="960" y="885" text-anchor="end">varchar</text>
+<text class="null" x="1024" y="885" text-anchor="end">NULL</text>
+<line x1="684" y1="893" x2="1026" y2="893" class="rowline"/>
+<text class="field" x="688" y="912" text-anchor="start">criado_em</text>
+<text class="ftype" x="1024" y="912" text-anchor="end">datetime</text>
+<rect class="chip" x="443" y="198" width="194" height="32" rx="16"/>
 <text class="chiptxt" x="540" y="219" text-anchor="middle">FK NULL · SET NULL</text>
-<text class="card-n" x="480" y="188" text-anchor="middle">0..1</text>
-<text class="card-n" x="600" y="188" text-anchor="middle">0..N</text>
-<rect class="chip" x="752" y="619" width="164" height="32" rx="16"/>
-<text class="chiptxt" x="834" y="640" text-anchor="middle">pedido_id · CASCADE</text>
-<text class="card-n" x="850" y="617" text-anchor="middle">1</text>
-<text class="card-n" x="850" y="663" text-anchor="middle">0..N</text>
-<rect class="card" x="40" y="939" width="1000" height="133" rx="14"/>
-<line x1="540" y1="955" x2="540" y2="1056" class="rowline"/>
-<text class="notehead" x="64" y="975" text-anchor="start">O banco garante (database.sql)</text>
-<text class="notehead" x="564" y="975" text-anchor="start">A aplicação garante (PHP)</text>
-<text class="note" x="64" y="1005" text-anchor="start">• entregador_id NULL: pedido sem entregador</text>
-<text class="note" x="64" y="1030" text-anchor="start">• ON DELETE SET NULL / CASCADE (histórico)</text>
-<text class="note" x="64" y="1055" text-anchor="start">• ENUM forma_pagamento e status; email UK</text>
-<text class="note" x="564" y="1005" text-anchor="start">• transições pendente→saiu→entregue</text>
-<text class="note" x="564" y="1030" text-anchor="start">• cancelar exige motivo; sem voltar atrás</text>
-<text class="note" x="564" y="1055" text-anchor="start">• entregador desativado, não apagado</text>
+<text class="card-n" x="438" y="188" text-anchor="middle">0..1</text>
+<text class="card-n" x="642" y="188" text-anchor="middle">0..N</text>
+<rect class="chip" x="754" y="635" width="203" height="32" rx="16"/>
+<text class="chiptxt" x="855" y="656" text-anchor="middle">pedido_id · CASCADE</text>
+<text class="card-n" x="873" y="617" text-anchor="middle">1</text>
+<text class="card-n" x="873" y="697" text-anchor="middle">0..N</text>
+<rect class="card" x="40" y="971" width="1000" height="133" rx="14"/>
+<line x1="540" y1="987" x2="540" y2="1088" class="rowline"/>
+<text class="notehead" x="64" y="1007" text-anchor="start">O banco garante (database.sql)</text>
+<text class="notehead" x="564" y="1007" text-anchor="start">A aplicação garante (PHP)</text>
+<text class="note" x="64" y="1037" text-anchor="start">• entregador_id NULL: pedido sem entregador</text>
+<text class="note" x="64" y="1062" text-anchor="start">• ON DELETE SET NULL / CASCADE (histórico)</text>
+<text class="note" x="64" y="1087" text-anchor="start">• ENUM forma_pagamento e status; email UK</text>
+<text class="note" x="564" y="1037" text-anchor="start">• transições pendente→saiu→entregue</text>
+<text class="note" x="564" y="1062" text-anchor="start">• cancelar exige motivo; sem voltar atrás</text>
+<text class="note" x="564" y="1087" text-anchor="start">• entregador desativado, não apagado</text>
 </svg>
