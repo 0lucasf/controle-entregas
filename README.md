@@ -151,17 +151,29 @@ cópia restaurada, e só então aplicação no banco em uso.
 
 ## Testes
 
-Não há suíte automatizada ainda. O CI confere a sintaxe PHP (`php -l`) e
-importa o `database.sql` num MariaDB limpo (reimportar não duplica os
-exemplos). Roteiro manual reproduzível:
+Suíte de integração em `tests/integracao.php` (17 casos), rodada no CI
+contra um **MariaDB 10.11 real**: o workflow importa o `database.sql`
+duas vezes (reimportar não duplica os exemplos), roda os testes
+(funcional, permissões/login de exemplo, precisão monetária,
+transação/rollback e concorrência com dois processos disputando o
+mesmo registro) e faz backup com `mysqldump` restaurando num banco
+novo e comparando as contagens. Também confere a sintaxe PHP
+(`php -l`) em PHP 8.2 e 8.3.
 
-1. Entrar com o usuário de exemplo: a tela do dia mostra os pedidos de
-   exemplo por status.
-2. Fazer um pedido sair com um entregador e depois marcar entregue,
-   conferindo o histórico.
+Para rodar local, com um banco descartável criado pelo `database.sql`:
+
+```bash
+TEST_DSN='mysql:host=127.0.0.1;dbname=controle_entregas;charset=utf8mb4' \
+TEST_USER=root TEST_PASS=... php tests/integracao.php
+```
+
+Os testes usam dados fictícios com prefixo `TESTE-` e apagam tudo no
+fim. Roteiro manual rápido, com os exemplos recém-importados:
+
+1. Entrar com o usuário de exemplo: pedidos de exemplo por status.
+2. Fazer um pedido sair com um entregador e depois marcar entregue.
 3. Tentar voltar um pedido entregue: recusado.
-4. Abrir a prestação de contas do dia e conferir dinheiro × Pix × fiado
-   por entregador.
+4. Conferir a prestação de contas (dinheiro × Pix × fiado e troco).
 
 ## Licença e autoria
 

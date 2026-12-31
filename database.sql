@@ -37,6 +37,8 @@ CREATE TABLE IF NOT EXISTS pedidos (
     motivo_cancelamento VARCHAR(255) NULL,
     criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     entregue_em DATETIME NULL,
+    CONSTRAINT ck_pedido_valor CHECK (valor > 0),
+    CONSTRAINT ck_pedido_troco CHECK (troco_para IS NULL OR troco_para >= 0),
     CONSTRAINT fk_pedido_entregador FOREIGN KEY (entregador_id)
         REFERENCES entregadores (id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
